@@ -9,7 +9,7 @@ This skill analyzes a codebase to understand its tech stack, architecture, codin
 
 ## Objective
 
-Create or update **six** markdown files in the workspace root `.ai/` directory that serve as the definitive source of truth for the project's architecture, patterns, quality standards, and product vision. If these files already exist, you MUST update them to incorporate new patterns or template formatting while strictly preserving the essence of the existing content, rather than blindly overwriting them.
+Analyze the codebase and create or update **six** markdown files in the workspace root `.ai/` directory that serve as the definitive source of truth for the project's architecture, patterns, quality standards, and product vision. If these files already exist, you MUST update them to incorporate new patterns or template formatting while strictly preserving the essence of the existing content, rather than blindly overwriting them.
 
 ## Output Files
 
@@ -23,6 +23,18 @@ Create or update **six** markdown files in the workspace root `.ai/` directory t
 | `.ai/tasky-code-quality-guidelines.md` | Naming conventions, readability, maintainability, security standards | `reference/tasky-code-quality-guidelines-template.md` (relative to this skill) |
 
 ## Process
+
+1. **Discovery**: Explore the project structure, language, framework, and dependencies.
+2. **Analysis**: Deep dive into core business logic, API patterns, state management, design patterns, and testing strategies.
+3. **Synthesis — Code Reference**: Combine architectural findings into the workspace root file `.ai/tasky-code-reference.md` using the template below.
+4. **Synthesis — Test Patterns**: Read `reference/tasky-test-patterns-template.md` (located inside this skill's directory) and fill it with project-specific testing conventions, writing the result to the workspace root file `.ai/tasky-test-patterns.md`.
+5. **Synthesis — Project Patterns**: Read `reference/tasky-project-patterns-template.md` (located inside this skill's directory) and catalog every design pattern found in the project with concrete examples and file paths, writing the result to the workspace root file `.ai/tasky-project-patterns.md`.
+6. **Synthesis — Code Review Guidelines**: Read `reference/tasky-code-review-guidelines-template.md` (located inside this skill's directory) and tailor the review checklist to the project's specific patterns and conventions, writing the result to the workspace root file `.ai/tasky-code-review-guidelines.md`.
+7. **Synthesis — Product Requirements**: Read `reference/tasky-product-requirements-template.md` (located inside this skill's directory) and capture the product vision, UX requirements, and feature alignment principles, writing the result to the workspace root file `.ai/tasky-product-requirements.md`.
+8. **Synthesis — Code Quality Guidelines**: Read `reference/tasky-code-quality-guidelines-template.md` (located inside this skill's directory) and document the project's naming conventions, quality standards, and best practices, writing the result to the workspace root file `.ai/tasky-code-quality-guidelines.md`.
+9. **Finalization**: Verify all six files are written to the workspace root `.ai/` directory with project-specific content (no unfilled placeholders).
+
+## Task Progress Checklist
 
 Copy this checklist and check off items as you complete them:
 
@@ -38,33 +50,6 @@ Task Progress:
 - [ ] Step 8: Synthesis — Code Quality Guidelines
 - [ ] Step 9: Finalization
 ```
-
-**Step 1: Discovery**
-- Explore the project structure, language, framework, and dependencies.
-
-**Step 2: Analysis**
-- Deep dive into core business logic, API patterns, state management, design patterns, and testing strategies.
-
-**Step 3: Synthesis — Code Reference**
-- Combine architectural findings into the workspace root file `.ai/tasky-code-reference.md` using the template below.
-
-**Step 4: Synthesis — Test Patterns**
-- Read `reference/tasky-test-patterns-template.md` (located inside this skill's directory) and fill it with project-specific testing conventions, writing the result to the workspace root file `.ai/tasky-test-patterns.md`.
-
-**Step 5: Synthesis — Project Patterns**
-- Read `reference/tasky-project-patterns-template.md` (located inside this skill's directory) and catalog every design pattern found in the project with concrete examples and file paths, writing the result to the workspace root file `.ai/tasky-project-patterns.md`.
-
-**Step 6: Synthesis — Code Review Guidelines**
-- Read `reference/tasky-code-review-guidelines-template.md` (located inside this skill's directory) and tailor the review checklist to the project's specific patterns and conventions, writing the result to the workspace root file `.ai/tasky-code-review-guidelines.md`.
-
-**Step 7: Synthesis — Product Requirements**
-- Read `reference/tasky-product-requirements-template.md` (located inside this skill's directory) and capture the product vision, UX requirements, and feature alignment principles, writing the result to the workspace root file `.ai/tasky-product-requirements.md`.
-
-**Step 8: Synthesis — Code Quality Guidelines**
-- Read `reference/tasky-code-quality-guidelines-template.md` (located inside this skill's directory) and document the project's naming conventions, quality standards, and best practices, writing the result to the workspace root file `.ai/tasky-code-quality-guidelines.md`.
-
-**Step 9: Finalization**
-- Verify all six files are written to the workspace root `.ai/` directory with project-specific content (no unfilled placeholders).
 
 ## Code Reference Template
 
