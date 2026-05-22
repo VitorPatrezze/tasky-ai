@@ -9,19 +9,19 @@ This skill provides a structured, multi-step workflow for implementing technical
 
 ## Objective
 
-Implement a given task while following a rigorous process, guided by the project's reference documents in the workspace root `.ai/` directory.
+Implement a given task while following a rigorous process, guided by the project's reference documents in the workspace root `.agents/` directory.
 
 ## Process
 
-1. **Context Gathering**: Read the task description provided by the user. If the task mentions a pre-existing plan (e.g., `.ai/REVIEW_PLAN.md`), read that file immediately. Read the workspace root reference documents (`.ai/tasky-code-reference.md`, `.ai/tasky-project-patterns.md`, `.ai/tasky-code-quality-guidelines.md`) and explore related files.
-2. **Ideation**: Invoke a sub-agent (using `.ai/agents/tasky-ideation-agent.md`) to research and compare at least two implementation options: one complex/scalable and one simplistic/fast.
+1. **Context Gathering**: Read the task description provided by the user. If the task mentions a pre-existing plan (e.g., `.agents/REVIEW_PLAN.md`), read that file immediately. Read the workspace root reference documents (`.agents/tasky-code-reference.md`, `.agents/tasky-project-patterns.md`, `.agents/tasky-code-quality-guidelines.md`) and explore related files.
+2. **Ideation**: Invoke a sub-agent (using `.agents/agents/tasky-ideation-agent.md`) to research and compare at least two implementation options: one complex/scalable and one simplistic/fast.
 3. **User Discussion**: Present the options and **STOP AND WAIT FOR USER INPUT**. Ensure the plan is agreed upon before proceeding.
-4. **Execution**: Invoke a sub-agent (using `.ai/agents/tasky-execution-agent.md`) to execute the confirmed plan. Adhere to `.ai/tasky-code-quality-guidelines.md` and `.ai/tasky-test-patterns.md`.
-5. **Review**: Invoke a sub-agent (using `.ai/agents/tasky-review-agent.md`) to analyze the new code against `.ai/tasky-code-review-guidelines.md` and `.ai/tasky-test-patterns.md`. Fix any critical/high issues and repeat the review until it passes.
-6. **Final Summary**: Summarize the work, address any remaining review items, and provide a testing guide. If `.ai/REVIEW_PLAN.md` was used, ask the user if it should be deleted.
-7. **Reference Update (Optional)**: If the changes impact project standards, update the relevant `.ai/` reference files, possibly using the `tasky-synthesize` skill.
-
-## Task Progress Checklist
+4. **Execution**: Invoke a sub-agent (using `.agents/agents/tasky-execution-agent.md`) to execute the confirmed plan. Adhere to `.agents/tasky-code-quality-guidelines.md` and `.agents/tasky-test-patterns.md`.
+5. **Review**: Invoke a sub-agent (using `.agents/agents/tasky-review-agent.md`) to analyze the new code against `.agents/tasky-code-review-guidelines.md` and `.agents/tasky-test-patterns.md`. Fix any critical/high issues and repeat the review until it passes.
+6. **Final Summary**: Summarize the work, address any remaining review items, and provide a testing guide. If `.agents/REVIEW_PLAN.md` was used, ask the user if it should be deleted.
+7. **Reference Update (Optional)**: If the changes impact project standards, update the relevant `.agents/` reference files, possibly using the `tasky-synthesize` skill.
+...
+- **ALWAYS** adhere to the `.agents/` reference documents.
 
 Copy this checklist and check off items as you complete them:
 
@@ -40,5 +40,5 @@ Task Progress:
 - **NEVER** skip a step.
 - **NEVER** proceed to execution without user confirmation in Step 3.
 - **ALWAYS** perform a code review and respect the feedback loop.
-- **ALWAYS** adhere to the `.ai/` reference documents.
+- **ALWAYS** adhere to the `.agents/` reference documents.
 - **ALWAYS** suggest at least two implementation plans (one scalable/complex, one fast/simplistic).

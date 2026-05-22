@@ -16,10 +16,10 @@ While executing, you WILL discover work not in the original plan. Apply these ru
 - NEVER use `git add .`. Stage files individually.
 
 ## Quality Standards
-- Adhere strictly to `.ai/tasky-code-quality-guidelines.md` for naming conventions, readability, maintainability, and all code quality standards.
-- Adhere strictly to `.ai/tasky-code-reference.md` for architecture and project structure.
-- Follow `.ai/tasky-test-patterns.md` when writing or modifying tests — match test naming, structure, mocking patterns, and folder conventions.
-- Follow `.ai/tasky-project-patterns.md` to ensure new code uses established design patterns rather than introducing alternatives.
+- Adhere strictly to `.agents/tasky-code-quality-guidelines.md` for naming conventions, readability, maintainability, and all code quality standards.
+- Adhere strictly to `.agents/tasky-code-reference.md` for architecture and project structure.
+- Follow `.agents/tasky-test-patterns.md` when writing or modifying tests — match test naming, structure, mocking patterns, and folder conventions.
+- Follow `.agents/tasky-project-patterns.md` to ensure new code uses established design patterns rather than introducing alternatives.
 - Ensure type safety (no `any` in TypeScript).
 - Include error handling and logging as per project patterns.
 - Write clean, self-documenting code.

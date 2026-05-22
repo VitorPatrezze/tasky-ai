@@ -9,9 +9,9 @@
 
 Every code review must verify:
 1. **Correctness** — The code does what it's supposed to do
-2. **Pattern Adherence** — The code follows established project patterns (see `.ai/tasky-project-patterns.md`)
-3. **Code Quality** — The code meets quality standards (see `.ai/tasky-code-quality-guidelines.md`)
-4. **Test Coverage** — All scenarios are tested (see `.ai/tasky-test-patterns.md`)
+2. **Pattern Adherence** — The code follows established project patterns (see `.agents/tasky-project-patterns.md`)
+3. **Code Quality** — The code meets quality standards (see `.agents/tasky-code-quality-guidelines.md`)
+4. **Test Coverage** — All scenarios are tested (see `.agents/tasky-test-patterns.md`)
 5. **Security** — No vulnerabilities are introduced
 6. **Product Alignment** — The implementation meets the specified task requirements and business logic.
 
@@ -28,7 +28,7 @@ Every code review must verify:
 - [ ] State mutations are intentional and predictable
 
 ### 2. Pattern Adherence
-- [ ] New code follows the architectural patterns defined in `.ai/tasky-project-patterns.md`
+- [ ] New code follows the architectural patterns defined in `.agents/tasky-project-patterns.md`
 - [ ] No new patterns introduced where existing ones apply
 - [ ] API endpoints follow the established route and response conventions
 - [ ] Data access follows the repository/service layer separation
@@ -36,7 +36,7 @@ Every code review must verify:
 - [ ] File placement matches the project's directory conventions
 
 ### 3. Code Quality
-- [ ] Naming conventions match `.ai/tasky-code-quality-guidelines.md`
+- [ ] Naming conventions match `.agents/tasky-code-quality-guidelines.md`
 - [ ] Functions/methods are focused and single-purpose
 - [ ] No duplicated logic — shared concerns are extracted
 - [ ] No dead code, commented-out blocks, or TODOs without tickets
@@ -52,8 +52,8 @@ Every code review must verify:
 - [ ] Error/failure scenarios are tested
 - [ ] Edge cases are tested (empty inputs, max values, concurrent access)
 - [ ] Integration points are tested (API endpoints, DB queries, external service calls)
-- [ ] Test naming follows the conventions in `.ai/tasky-test-patterns.md`
-- [ ] Mocks/stubs follow the established patterns in `.ai/tasky-test-patterns.md`
+- [ ] Test naming follows the conventions in `.agents/tasky-test-patterns.md`
+- [ ] Mocks/stubs follow the established patterns in `.agents/tasky-test-patterns.md`
 - [ ] No test logic leaks into production code
 
 ### 5. Security

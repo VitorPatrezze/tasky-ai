@@ -15,11 +15,11 @@ Analyze a codebase topic, map an execution flow, or pinpoint a bug's root cause,
 
 1. **Context Gathering & Brief Creation**: 
    - Clarify the user's intent: do they want an explanation of a codebase topic, or do they want to debug an issue?
-   - Read relevant workspace reference documents (e.g., `.ai/tasky-code-reference.md`, `.ai/tasky-project-patterns.md`) to understand the broader context.
+   - Read relevant workspace reference documents (e.g., `.agents/tasky-code-reference.md`, `.agents/tasky-project-patterns.md`) to understand the broader context.
    - Create a concise brief for the analysis.
 
 2. **Analysis**: 
-   - Invoke the sub-agent `tasky-analysis-agent` (using `.ai/agents/tasky-analysis-agent.md`), passing the brief created in the previous step. 
+   - Invoke the sub-agent `tasky-analysis-agent` (using `.agents/agents/tasky-analysis-agent.md`), passing the brief created in the previous step. 
    - The agent will perform the analysis and return a structured report as per its internal instructions.
 
 3. **User Decision**: 
@@ -44,5 +44,5 @@ Task Progress:
 
 ## Rules
 - **NEVER** attempt to implement changes or fixes during this skill's execution.
-- **ALWAYS** ground the analysis in the project's `.ai/` reference documents.
+- **ALWAYS** ground the analysis in the project's `.agents/` reference documents.
 - **ALWAYS** stop and wait for the user's decision after presenting the analysis.

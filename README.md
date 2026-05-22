@@ -9,7 +9,7 @@ Tasky operates through a simple, two-step process using specialized **AI Skills*
 ### 1. `tasky-synthesize`
 Use this skill once (or whenever major architectural changes occur) to map your entire codebase. 
 - **What it does:** It analyzes your project structure, design patterns, business logic, testing conventions, and product requirements.
-- **Output:** It creates a set of structured reference documents in the `.ai/` directory:
+- **Output:** It creates a set of structured reference documents in the `.agents/` directory:
   - **`tasky-code-reference.md`** — Tech stack, architecture, and project structure overview.
   - **`tasky-test-patterns.md`** — Testing conventions, naming, folder structure, mocks, and coverage expectations.
   - **`tasky-project-patterns.md`** — Design patterns with concrete examples, file locations, and extension guidance.
