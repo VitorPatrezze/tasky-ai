@@ -13,7 +13,7 @@ Implement a given task autonomously while following a rigorous process, guided b
 
 ## Process
 
-1. **Context Gathering**: Read the task description provided by the user. If the task mentions a pre-existing plan (e.g., `.ai/REVIEW_PLAN.md`), read that file immediately. Read the workspace root reference documents (`.ai/tasky-code-reference.md`, `.ai/tasky-project-patterns.md`, `.ai/tasky-code-quality-guidelines.md`, `.ai/tasky-product-requirements.md`) and explore related files.
+1. **Context Gathering**: Read the task description provided by the user. If the task mentions a pre-existing plan (e.g., `.ai/REVIEW_PLAN.md`), read that file immediately. Read the workspace root reference documents (`.ai/tasky-code-reference.md`, `.ai/tasky-project-patterns.md`, `.ai/tasky-code-quality-guidelines.md`) and explore related files.
 2. **Ideation & Planning**: Invoke a sub-agent (using `.ai/agents/tasky-ideation-agent.md`) to research and compare implementation options. The sub-agent must autonomously select the best approach and formulate a plan. If a plan like `.ai/REVIEW_PLAN.md` was provided, strictly convert it into an execution checklist.
 3. **Execution**: Invoke a sub-agent (using `.ai/agents/tasky-execution-agent.md`) to execute the plan. Adhere to `.ai/tasky-code-quality-guidelines.md` and `.ai/tasky-test-patterns.md`.
 4. **Review**: Invoke a sub-agent (using `.ai/agents/tasky-review-agent.md`) to analyze the new code against `.ai/tasky-code-review-guidelines.md` and `.ai/tasky-test-patterns.md`. Fix any issues and repeat the review until it passes.

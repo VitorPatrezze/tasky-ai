@@ -13,7 +13,7 @@ Every code review must verify:
 3. **Code Quality** — The code meets quality standards (see `.ai/tasky-code-quality-guidelines.md`)
 4. **Test Coverage** — All scenarios are tested (see `.ai/tasky-test-patterns.md`)
 5. **Security** — No vulnerabilities are introduced
-6. **Product Alignment** — The implementation meets product requirements (see `.ai/tasky-product-requirements.md`)
+6. **Product Alignment** — The implementation meets the specified task requirements and business logic.
 
 ---
 

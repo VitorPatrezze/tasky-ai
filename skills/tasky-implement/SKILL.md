@@ -13,7 +13,7 @@ Implement a given task while following a rigorous process, guided by the project
 
 ## Process
 
-1. **Context Gathering**: Read the task description provided by the user. If the task mentions a pre-existing plan (e.g., `.ai/REVIEW_PLAN.md`), read that file immediately. Read the workspace root reference documents (`.ai/tasky-code-reference.md`, `.ai/tasky-project-patterns.md`, `.ai/tasky-code-quality-guidelines.md`, `.ai/tasky-product-requirements.md`) and explore related files.
+1. **Context Gathering**: Read the task description provided by the user. If the task mentions a pre-existing plan (e.g., `.ai/REVIEW_PLAN.md`), read that file immediately. Read the workspace root reference documents (`.ai/tasky-code-reference.md`, `.ai/tasky-project-patterns.md`, `.ai/tasky-code-quality-guidelines.md`) and explore related files.
 2. **Ideation**: Invoke a sub-agent (using `.ai/agents/tasky-ideation-agent.md`) to research and compare at least two implementation options: one complex/scalable and one simplistic/fast.
 3. **User Discussion**: Present the options and **STOP AND WAIT FOR USER INPUT**. Ensure the plan is agreed upon before proceeding.
 4. **Execution**: Invoke a sub-agent (using `.ai/agents/tasky-execution-agent.md`) to execute the confirmed plan. Adhere to `.ai/tasky-code-quality-guidelines.md` and `.ai/tasky-test-patterns.md`.

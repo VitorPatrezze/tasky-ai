@@ -14,7 +14,6 @@ Use this skill once (or whenever major architectural changes occur) to map your 
   - **`tasky-test-patterns.md`** — Testing conventions, naming, folder structure, mocks, and coverage expectations.
   - **`tasky-project-patterns.md`** — Design patterns with concrete examples, file locations, and extension guidance.
   - **`tasky-code-review-guidelines.md`** — Review checklist used by the Review Agent to ensure code quality.
-  - **`tasky-product-requirements.md`** — Product vision, UX requirements, and feature alignment principles.
   - **`tasky-code-quality-guidelines.md`** — Naming conventions, readability, maintainability, and best practices.
 
 ### 2. `tasky-implement <task description>`
