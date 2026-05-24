@@ -4,6 +4,7 @@ node_modules/
 # Temporary files
 temp/
 .tmp/
+temp_install_test/
 
 # Logs
 *.log

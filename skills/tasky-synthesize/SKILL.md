@@ -1,0 +1,78 @@
+---
+name: tasky-synthesize
+description: Analyzes the entire codebase and produces structured reference documents in the .agents/ directory. Use when the user asks to initialize, synthesize, or update the project's reference documentation.
+---
+
+# Tasky Synthesize
+
+This skill analyzes a codebase to understand its tech stack, architecture, coding conventions, design patterns, testing strategies, product requirements, and code quality standards. It synthesizes these findings into a set of structured, purpose-specific reference documents.
+
+## Objective
+
+Analyze the codebase and create or update **five** markdown files in the workspace root `.agents/` directory that serve as the definitive source of truth for the project's architecture, patterns, quality standards, and product vision. If these files already exist, you MUST update them to incorporate new patterns or template formatting while strictly preserving the essence of the existing content, rather than blindly overwriting them.
+
+## Output Files
+
+| File | Purpose | Template |
+|------|---------|----------|
+| `.agents/tasky-code-reference.md` | Tech stack, architecture, project structure overview | `reference/tasky-code-reference-template.md` (relative to this skill) |
+| `.agents/tasky-test-patterns.md` | Testing framework, naming, folder structure, mocks/stubs | `reference/tasky-test-patterns-template.md` (relative to this skill) |
+| `.agents/tasky-project-patterns.md` | Design patterns with examples, locations, and extension guidance | `reference/tasky-project-patterns-template.md` (relative to this skill) |
+| `.agents/tasky-code-review-guidelines.md` | Review checklist and severity classifications for the Review Agent | `reference/tasky-code-review-guidelines-template.md` (relative to this skill) |
+| `.agents/tasky-code-quality-guidelines.md` | Naming conventions, readability, maintainability, security standards | `reference/tasky-code-quality-guidelines-template.md` (relative to this skill) |
+
+## Process
+
+1. **Discovery**: Explore the project structure, language, framework, and dependencies.
+   - **Small or Empty Projects**: If the project is empty or small, and the user did not provide a prompt explaining what the project will be like, you MUST ask the user to write a paragraph explaining the expected tech stack of the project, what it will perform, if there will be any frameworks, and what are the main functionalities or purpose of the project. You can ask the user for more information if needed. Use this conversation to search the web for best practices and recommended approaches for that type of project before continuing.
+2. **Analysis**: Deep dive into core business logic, API patterns, state management, design patterns, and testing strategies.
+3. **Synthesis — Code Reference**: Read `reference/tasky-code-reference-template.md` (located inside this skill's directory) and combine architectural findings into the workspace root file `.agents/tasky-code-reference.md`.
+4. **Synthesis — Test Patterns**: Read `reference/tasky-test-patterns-template.md` (located inside this skill's directory) and fill it with project-specific testing conventions, writing the result to the workspace root file `.agents/tasky-test-patterns.md`.
+5. **Synthesis — Project Patterns**: Read `reference/tasky-project-patterns-template.md` (located inside this skill's directory) and catalog every design pattern found in the project with concrete examples and file paths, writing the result to the workspace root file `.agents/tasky-project-patterns.md`.
+6. **Synthesis — Code Review Guidelines**: Read `reference/tasky-code-review-guidelines-template.md` (located inside this skill's directory) and tailor the review checklist to the project's specific patterns and conventions, writing the result to the workspace root file `.agents/tasky-code-review-guidelines.md`.
+7. **Synthesis — Code Quality Guidelines**: Read `reference/tasky-code-quality-guidelines-template.md` (located inside this skill's directory) and document the project's naming conventions, quality standards, and best practices, writing the result to the workspace root file `.agents/tasky-code-quality-guidelines.md`.
+8. **Finalization**: Verify all five files are written to the workspace root `.agents/` directory with project-specific content (no unfilled placeholders).
+
+## Task Progress Checklist
+
+Copy this checklist and check off items as you complete them:
+
+```
+Task Progress:
+- [ ] Step 1: Discovery
+- [ ] Step 2: Analysis
+- [ ] Step 3: Synthesis — Code Reference
+- [ ] Step 4: Synthesis — Test Patterns
+- [ ] Step 5: Synthesis — Project Patterns
+- [ ] Step 6: Synthesis — Code Review Guidelines
+- [ ] Step 7: Synthesis — Code Quality Guidelines
+- [ ] Step 8: Finalization
+```
+
+## Template Usage Instructions
+
+Each template file in the `reference/` directory (relative to this skill) contains:
+- **Section headers** defining what information to capture
+- **Placeholder text in brackets** `[like this]` that MUST be replaced with project-specific content
+- **Code block placeholders** that MUST be filled with actual code examples from the project
+- **Example patterns** prefixed with `e.g.,` to illustrate the expected level of detail
+
+When filling or updating a template:
+1. Read the template file from this skill's `reference/` directory
+2. Check if the target file (e.g., `.agents/tasky-test-patterns.md`) already exists in the workspace root `.agents/` directory
+3. Analyze the relevant aspect of the codebase
+4. If the target file exists, UPDATE it by merging the new template structure and any newly discovered patterns, making sure to PRESERVE the essence and core content of the existing file. Do NOT blindly overwrite.
+5. If the target file does not exist, replace ALL placeholders with concrete, project-specific content
+6. Include real file paths, real code examples, and real patterns from the project
+7. Remove any sections that are not applicable (e.g., API Patterns if there is no API)
+8. Write or update the filled document in the workspace root `.agents/` directory
+
+## Success Criteria
+- [ ] All five `.agents/` documents are created or updated with project-specific content at the workspace root, preserving the essence of existing files if they were already present.
+- [ ] No unfilled placeholder brackets `[...]` remain in any document.
+- [ ] Every document includes concrete file paths and code examples from the project.
+- [ ] `.agents/tasky-code-reference.md` covers tech stack, architecture, and project structure.
+- [ ] `.agents/tasky-test-patterns.md` covers test naming, folder structure, mocks, and coverage expectations.
+- [ ] `.agents/tasky-project-patterns.md` catalogs all design patterns with examples and extension guidance.
+- [ ] `.agents/tasky-code-review-guidelines.md` defines a review checklist tailored to the project.
+- [ ] `.agents/tasky-code-quality-guidelines.md` documents naming conventions, quality standards, and best practices.

@@ -3,7 +3,6 @@
 const readline = require('readline');
 const path = require('path');
 const fs = require('fs');
-const os = require('os');
 
 const rl = readline.createInterface({
   input: process.stdin,
@@ -11,124 +10,93 @@ const rl = readline.createInterface({
 });
 
 const ROOT_DIR = path.join(__dirname, '..');
+const CWD = process.cwd();
+const WORKSPACE_NAME = path.basename(CWD);
+
+/**
+ * Recursively copies a directory from src to dest.
+ */
+function copyRecursiveSync(src, dest) {
+  const exists = fs.existsSync(src);
+  const stats = exists && fs.statSync(src);
+  const isDirectory = exists && stats.isDirectory();
+  if (isDirectory) {
+    if (!fs.existsSync(dest)) {
+      fs.mkdirSync(dest, { recursive: true });
+    }
+    fs.readdirSync(src).forEach((childItemName) => {
+      copyRecursiveSync(path.join(src, childItemName), path.join(dest, childItemName));
+    });
+  } else {
+    fs.copyFileSync(src, dest);
+  }
+}
 
 console.log(`
 =========================================
- 🚀 Welcome to Tasky AI Installation 🚀  
+ 🚀 Tasky AI Installation (AGY) 🚀  
 =========================================
-
-  1) Gemini
-  2) Cursor
-  3) Claude Code
-  4) Codex
 `);
 
-rl.question('Select an option (1-4): ', (toolAnswer) => {
-  const toolOption = toolAnswer.trim();
-
-  if (!['1', '2', '3', '4'].includes(toolOption)) {
-    console.log('\n❌ Invalid option. Installation aborted.');
+rl.question(`Do you confirm tasky-ai installation in workspace ${WORKSPACE_NAME}? (y/n): `, (answer) => {
+  if (answer.trim().toLowerCase() !== 'y') {
+    console.log('\n❌ Installation aborted.');
     rl.close();
     return;
   }
 
-  console.log(`
-  Where should Tasky be installed?
-  1) Globally (Available across all projects)
-  2) Workspace (Only in the current directory)
-  `);
+  try {
+    const targetBaseDir = path.join(CWD, '.agents');
+    const skillsDestDir = path.join(targetBaseDir, 'skills');
+    const agentsDestDir = path.join(targetBaseDir, 'agents');
 
-  /**
- * Recursively copies a directory from src to dest.
- */
-  function copyRecursiveSync(src, dest) {
-    const exists = fs.existsSync(src);
-    const stats = exists && fs.statSync(src);
-    const isDirectory = exists && stats.isDirectory();
-    if (isDirectory) {
-      if (!fs.existsSync(dest)) {
-        fs.mkdirSync(dest, { recursive: true });
-      }
-      fs.readdirSync(src).forEach((childItemName) => {
-        copyRecursiveSync(path.join(src, childItemName), path.join(dest, childItemName));
-      });
-    } else {
-      fs.copyFileSync(src, dest);
+    const taskyAgents = [
+      'tasky-analysis-agent.md',
+      'tasky-execution-agent.md',
+      'tasky-ideation-agent.md',
+      'tasky-review-agent.md'
+    ];
+    const taskySkills = [
+      'tasky-analyse',
+      'tasky-auto-implement',
+      'tasky-implement',
+      'tasky-review',
+      'tasky-synthesize'
+    ];
+
+    // 1. Create directories
+    if (!fs.existsSync(skillsDestDir)) {
+      fs.mkdirSync(skillsDestDir, { recursive: true });
     }
+    if (!fs.existsSync(agentsDestDir)) {
+      fs.mkdirSync(agentsDestDir, { recursive: true });
+    }
+
+    // 2. Install Skills
+    for (const skill of taskySkills) {
+      const srcDir = path.join(ROOT_DIR, 'skills', skill);
+      const destDir = path.join(skillsDestDir, skill);
+      if (fs.existsSync(srcDir)) {
+        copyRecursiveSync(srcDir, destDir);
+      }
+    }
+
+    // 3. Install Agents
+    const agentsSrcDir = path.join(ROOT_DIR, '.agents', 'agents');
+    taskyAgents.forEach(agent => {
+      const srcFile = path.join(agentsSrcDir, agent);
+      const destFile = path.join(agentsDestDir, agent);
+      if (fs.existsSync(srcFile)) {
+        fs.copyFileSync(srcFile, destFile);
+      }
+    });
+
+    console.log(`\n✅ Successfully installed Tasky AI to ${targetBaseDir}`);
+    console.log('🚀 Tasky AI is now fully equipped for this project!');
+
+  } catch (err) {
+    console.error('\n❌ An error occurred during installation:', err.message);
+  } finally {
+    rl.close();
   }
-
-  rl.question('Select installation scope (1-2): ', (scopeAnswer) => {
-    const scopeOption = scopeAnswer.trim();
-
-    if (!['1', '2'].includes(scopeOption)) {
-      console.log('\n❌ Invalid option. Installation aborted.');
-      rl.close();
-      return;
-    }
-
-    try {
-      let toolDir;
-      let toolName;
-      if (toolOption === '1') { toolDir = '.gemini'; toolName = 'Gemini'; }
-      else if (toolOption === '2') { toolDir = '.cursor'; toolName = 'Cursor'; }
-      else if (toolOption === '3') { toolDir = '.claude'; toolName = 'Claude Code'; }
-      else if (toolOption === '4') { toolDir = '.codex'; toolName = 'Codex'; }
-
-      const targetDir = scopeOption === '1'
-        ? path.join(os.homedir(), toolDir, 'commands')
-        : path.join(process.cwd(), toolDir, 'commands');
-
-      const filesToCopy = ['tasky-implement.toml', 'tasky-auto-implement.toml', 'tasky-synthesize.toml', 'tasky-review.toml'];
-      const taskyAgents = ['tasky-execution-agent.md', 'tasky-ideation-agent.md', 'tasky-review-agent.md'];
-      const taskySkills = ['tasky-auto-implement', 'tasky-implement', 'tasky-review', 'tasky-synthesize'];
-      
-      const agentsDestDir = path.join(process.cwd(), '.ai', 'agents');
-      const skillsDestDir = path.join(process.cwd(), '.ai', 'skills');
-
-      // 1. Install Tool-Specific Configurations
-      if (!fs.existsSync(targetDir)) {
-        fs.mkdirSync(targetDir, { recursive: true });
-      }
-
-      for (const file of filesToCopy) {
-        fs.copyFileSync(path.join(ROOT_DIR, file), path.join(targetDir, file));
-      }
-
-      console.log(`\n✅ Successfully installed ${toolName} configurations to ${targetDir}`);
-
-      // 2. Install Specific Tasky Agents
-      if (!fs.existsSync(agentsDestDir)) {
-        fs.mkdirSync(agentsDestDir, { recursive: true });
-      }
-      taskyAgents.forEach(agent => {
-        const srcFile = path.join(ROOT_DIR, '.ai', 'agents', agent);
-        const destFile = path.join(agentsDestDir, agent);
-        if (fs.existsSync(srcFile)) {
-          fs.copyFileSync(srcFile, destFile);
-        }
-      });
-
-      // 3. Install Specific Tasky Skills
-      if (!fs.existsSync(skillsDestDir)) {
-        fs.mkdirSync(skillsDestDir, { recursive: true });
-      }
-      taskySkills.forEach(skill => {
-        const srcDir = path.join(ROOT_DIR, '.ai', 'skills', skill);
-        const destDir = path.join(skillsDestDir, skill);
-        if (fs.existsSync(srcDir)) {
-          copyRecursiveSync(srcDir, destDir);
-        }
-      });
-
-      console.log(`✅ Successfully installed Tasky agents and skills to ${path.join(process.cwd(), '.ai')}`);
-
-      console.log('\n🚀 Tasky AI is now fully equipped for this project!');
-      console.log('Just type `/tasky-synthesize` or `/tasky-implement <task>` to start.');
-
-    } catch (err) {
-      console.error('\n❌ An error occurred during installation:', err.message);
-    } finally {
-      rl.close();
-    }
-  });
 });
