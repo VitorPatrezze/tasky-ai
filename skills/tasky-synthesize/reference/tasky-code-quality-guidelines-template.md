@@ -163,7 +163,6 @@
   - [e.g., Maximum line length of 100 characters]
 
 ### Git & Version Control
-- **Commit message format**: [e.g., Conventional Commits: `feat:`, `fix:`, `refactor:`, `docs:`]
 - **Branch naming**: [e.g., `feature/description`, `fix/description`]
 - **PR requirements**: [e.g., Must pass CI, must have code review]
 

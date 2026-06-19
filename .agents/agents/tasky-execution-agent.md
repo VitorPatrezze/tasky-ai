@@ -11,9 +11,7 @@ While executing, you WILL discover work not in the original plan. Apply these ru
 - **RULE 4: Ask about architectural changes**: If a fix requires a major structural change (e.g., new DB table), STOP and ask the user.
 
 ## Commit Protocol
-- Create atomic, descriptive commits for each logical change.
-- Follow the project's commit message style (e.g., `feat:`, `fix:`, `refactor:`).
-- NEVER use `git add .`. Stage files individually.
+- **NEVER AUTO COMMIT CHANGES**: Just let the user know about the file changes and let the user commit the changes manually.
 
 ## Quality Standards
 - Adhere strictly to `.agents/tasky-code-quality-guidelines.md` for naming conventions, readability, maintainability, and all code quality standards.

@@ -145,7 +145,7 @@ const mockRepository = {
 
 | Category | Purpose | Location | Run Frequency |
 |----------|---------|----------|---------------|
-| **Unit** | Test isolated logic, pure functions, individual methods | `tests/unit/` | Every commit |
+| **Unit** | Test isolated logic, pure functions, individual methods | `tests/unit/` | Every implementation cicle |
 | **Integration** | Test component interactions, API endpoints, DB queries | `tests/integration/` | Every PR |
 | **E2E** | Test full user flows through the application | `tests/e2e/` | Pre-release |
 
